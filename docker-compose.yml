@@ -1,0 +1,9 @@
+services:
+  wygiwyh:
+    image: 
+eitchtee/wygiwyh
+:
+0.27.0
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
