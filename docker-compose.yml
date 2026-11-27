@@ -1,6 +1,28 @@
 services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wygiwyh
+      POSTGRES_USER: wygiwyh
+      POSTGRES_PASSWORD: CHANGE_ME_DB_PASSWORD
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
   wygiwyh:
     image: eitchtee/wygiwyh:0.27.0
     restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
     environment:
       TZ: Asia/Shanghai
+      SECRET_KEY: CHANGE_ME_SECRET_KEY
+      SQL_DATABASE: wygiwyh
+      SQL_USER: wygiwyh
+      SQL_PASSWORD: CHANGE_ME_DB_PASSWORD
+      SQL_HOST: db
+      SQL_PORT: "5432"
+      INTERNAL_PORT: "8000"
+      DJANGO_ALLOWED_HOSTS: "*"
+      URL: http://localhost:8000

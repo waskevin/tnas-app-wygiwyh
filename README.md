@@ -22,8 +22,12 @@ WYGIWYH 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name wygiwyh --restart unless-stopped -e TZ=Asia/Shanghai eitchtee/wygiwyh:0.27.0
+docker compose up -d
 ```
+
+本仓库的 Compose 示例包含 PostgreSQL 15 和应用服务。部署前必须把
+`CHANGE_ME_DB_PASSWORD`、`CHANGE_ME_SECRET_KEY` 替换为管理员保存的强随机值，
+并按实际访问地址调整 `URL` 与 `DJANGO_ALLOWED_HOSTS`；示例不包含任何真实凭证。
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
